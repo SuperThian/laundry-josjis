@@ -20,9 +20,13 @@
     .b { font-weight: 700; } .big { font-size: 14px; }
     .qr { display: flex; justify-content: center; margin: 6px 0; } .qr svg { width: 26mm; height: 26mm; }
     .code { font-family: monospace; font-size: 16px; letter-spacing: 3px; font-weight: 800; }
+    #paper, #paper td { overflow-wrap: anywhere; word-break: break-word; }
+    #paper.w58 .code { font-size: 13px; letter-spacing: 2px; } #paper.w58 .qr svg { width: 22mm; height: 22mm; } #paper.w58 h1 { font-size: 13px; }
+    tr, .qr, hr { break-inside: avoid; page-break-inside: avoid; }
     @media print {
-        body { background: #fff; } .bar { display: none; }
-        #paper { margin: 0; box-shadow: none; }
+        html, body { background: #fff; margin: 0; padding: 0; width: auto; } .bar { display: none; }
+        #paper { margin: 0; box-shadow: none; max-width: 100%; }
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
 </style>
 <style id="page-size">@page { size: 80mm auto; margin: 0; }</style>
@@ -92,13 +96,16 @@
         const buttons = document.querySelectorAll('[data-w]');
         function setW(w) {
             paper.classList.toggle('w58', w === '58');
-            page.textContent = '@page { size: ' + w + 'mm auto; margin: 0; }';
+            // Chrome mengabaikan tinggi "auto" pada @page (jatuh ke Letter) -> hitung tinggi dari isi nota.
+            const h = Math.ceil(paper.getBoundingClientRect().height * 25.4 / 96) + 2;
+            page.textContent = '@page { size: ' + w + 'mm ' + h + 'mm; margin: 0; }';
             buttons.forEach(b => b.classList.toggle('on', b.dataset.w === w));
             try { localStorage.setItem('nota-width', w); } catch (e) {}
         }
         buttons.forEach(b => b.addEventListener('click', () => setW(b.dataset.w)));
         let saved = null; try { saved = localStorage.getItem('nota-width'); } catch (e) {}
-        if (saved === '58' || saved === '80') setW(saved);
+        setW(saved === '58' ? '58' : '80');
+        window.addEventListener('load', () => setW(paper.classList.contains('w58') ? '58' : '80'));
         @if (request()->boolean('print')) window.addEventListener('load', () => setTimeout(() => window.print(), 300)); @endif
     })();
 </script>

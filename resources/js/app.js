@@ -1,6 +1,7 @@
 import Alpine from 'alpinejs';
 import Chart from 'chart.js/auto';
-import { createIcons, icons } from 'lucide';
+import { createIcons } from 'lucide';
+import * as icons from './icons.js';
 
 window.Alpine = Alpine;
 window.Chart = Chart;
