@@ -1,4 +1,5 @@
-@php($msgs = collect([['green', 'circle-check', session('success') ?? session('status')], ['red', 'circle-alert', session('error')], ['amber', 'triangle-alert', session('warning')]])->filter(fn ($m) => $m[2]))
+@props(["skipSuccess" => false])
+@php($msgs = collect([['green', 'circle-check', $skipSuccess ? null : (session('success') ?? session('status'))], ['red', 'circle-alert', session('error')], ['amber', 'triangle-alert', session('warning')]])->filter(fn ($m) => $m[2]))
 @php($errs = isset($errors) ? $errors : new \Illuminate\Support\ViewErrorBag)
 @if ($msgs->isNotEmpty() || $errs->any())
     <div class="space-y-2" x-data="{ open: true }" x-show="open">

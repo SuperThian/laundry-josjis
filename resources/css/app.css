@@ -72,6 +72,71 @@
     &:has(input:disabled) { @apply cursor-not-allowed bg-slate-50 opacity-60 hover:border-line; }
 }
 
+/* ===== Desain situs pelanggan (hanya dipakai layout publik/auth) ===== */
+@theme {
+    --color-royal: #1746d1;
+    --color-electric: #2563eb;
+    --color-lime: #cbf45b;
+    --color-soft-blue: #dce8ff;
+    --color-lavender: #e4e5ff;
+    --animate-float: float 6s ease-in-out infinite;
+}
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes drift { 0% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(14px, -22px, 0); } 100% { transform: translate3d(0, 0, 0); } }
+@keyframes gradient-pan { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+
+@utility page-bg {
+    background:
+        radial-gradient(900px 500px at 8% 420px, rgba(37, 99, 235, .10), transparent 70%),
+        radial-gradient(800px 500px at 95% 900px, rgba(203, 244, 91, .16), transparent 70%),
+        linear-gradient(180deg, #eaf1ff 0%, #f4f7ff 40%, #eef1ff 100%);
+}
+@utility hero-bg {
+    position: relative; isolation: isolate; color: #fff; overflow: hidden;
+    background: linear-gradient(120deg, #10214b 0%, #1746d1 45%, #2f4fe0 70%, #5b57e8 100%);
+    background-size: 200% 200%; animation: gradient-pan 18s ease infinite;
+    &::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(600px 300px at 85% 10%, rgba(203, 244, 91, .22), transparent 70%), radial-gradient(500px 400px at 10% 100%, rgba(255, 255, 255, .12), transparent 70%); }
+    &::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 170px; z-index: -1; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='%23eef3ff' fill-opacity='.45' d='M0 38C180 8 340 6 540 30s380 42 560 18 240-30 340-14V80H0Z'/%3E%3Cpath fill='%23eef3ff' d='M0 58C200 34 380 30 600 50s420 22 600 2 180-16 240-8V80H0Z'/%3E%3C/svg%3E") bottom / 100% 80px no-repeat, linear-gradient(to bottom, rgba(238, 243, 255, 0) 0, rgba(238, 243, 255, .55) 62%, #eef3ff 100%); }
+}
+@utility glass { @apply border border-white/40 bg-white/15 shadow-xl shadow-navy/20 backdrop-blur-md; }
+@utility card-soft { @apply rounded-2xl border border-white/80 bg-white/80 shadow-md shadow-primary/10 backdrop-blur-sm transition duration-300; }
+@utility card-lift { @apply transition duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/15; }
+@utility grad-blue { background: linear-gradient(135deg, #f2f7ff 0%, #dce8ff 100%); }
+@utility grad-lavender { background: linear-gradient(135deg, #f6f5ff 0%, #e4e5ff 100%); }
+@utility btn-lime { @apply btn bg-lime text-navy shadow-md shadow-lime/40 hover:-translate-y-0.5 hover:bg-[#d8fa78] hover:shadow-lg active:translate-y-0 active:scale-[.98]; }
+@utility btn-glass { @apply btn border border-white/50 bg-white/10 text-white hover:bg-white/20 active:scale-[.98]; }
+@utility btn-arrow { & > i:last-child, & > svg:last-child { transition: transform .25s ease; } &:hover > i:last-child, &:hover > svg:last-child { transform: translateX(4px); } }
+@utility text-lime-grad { background: linear-gradient(90deg, #cbf45b, #7ee8a3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@utility bubble { position: absolute; border-radius: 9999px; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.7), rgba(96,165,250,.35) 60%, rgba(37,99,235,.2)); animation: drift 9s ease-in-out infinite; pointer-events: none; }
+@utility art-float { animation: var(--animate-float); will-change: transform; }
+@utility acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; & > div { overflow: hidden; } &[data-open='true'] { grid-template-rows: 1fr; } }
+
+/* Scroll reveal: hanya aktif bila JS berjalan (html.js), sehingga konten tidak pernah tersembunyi tanpa JS */
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--i, 0) * 70ms); }
+.js [data-reveal].in { opacity: 1; transform: none; }
+
+/* Navbar publik */
+.pub-nav { background: linear-gradient(90deg, #0f2a78, #1746d1 55%, #3b4fe0); transition: box-shadow .3s; }
+.pub-nav[data-scrolled='true'] { box-shadow: 0 8px 24px rgba(16, 33, 75, .25); }
+.pub-nav-link { @apply rounded-full px-4 py-2 text-sm font-semibold text-white/85 transition hover:bg-white/10 hover:text-white; }
+.pub-nav-link[aria-current='page'] { @apply bg-lime text-navy shadow-sm; }
+.pub-footer { background: linear-gradient(135deg, #0c1a45 0%, #123aa8 100%); }
+
+/* Tab kategori */
+.seg { display: inline-flex; flex-wrap: wrap; gap: .5rem; }
+.seg-btn { @apply inline-flex items-center gap-2 rounded-full border border-white/50 px-4 py-2 text-sm font-semibold text-white transition duration-300 hover:bg-white/15; }
+.seg-btn[aria-selected='true'] { @apply border-lime bg-lime text-navy shadow-md; }
+
+.toast { animation: toast-in .35s ease both; }
+.cart-pop { animation: pop .45s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    .js [data-reveal] { opacity: 1; transform: none; }
+}
+
 /* Cetak nota termal 58/80 mm */
 @media print {
     body { background: #fff !important; }

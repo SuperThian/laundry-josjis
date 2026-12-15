@@ -1,11 +1,11 @@
 @extends('layouts.public')
 @section('title', 'Profil')
 @section('content')
-<div class="mx-auto max-w-3xl px-4 py-8">
+<div class="mx-auto max-w-3xl px-4 lg:px-8 py-8">
     <h1 class="page-title mb-4">Akun saya</h1>
     @include('account._nav')
     <div class="grid gap-5 md:grid-cols-2">
-        <form method="POST" action="{{ route('account.profile') }}" class="card card-pad space-y-4">
+        <form method="POST" action="{{ route('account.profile') }}" class="card-soft p-5 sm:p-6 space-y-4">
             @csrf @method('PUT')
             <h2 class="section-title">Profil</h2>
             <x-form.field label="Nama" name="name"><input id="name" name="name" class="input" value="{{ old('name', $user->name) }}" required></x-form.field>
@@ -14,7 +14,7 @@
             <x-form.field label="Password saat ini" name="current_password" hint="Wajib diisi hanya bila mengganti email."><input id="current_password" name="current_password" type="password" class="input" autocomplete="current-password"></x-form.field>
             <button class="btn-primary">Simpan profil</button>
         </form>
-        <form method="POST" action="{{ route('account.password') }}" class="card card-pad space-y-4">
+        <form method="POST" action="{{ route('account.password') }}" class="card-soft p-5 sm:p-6 space-y-4">
             @csrf @method('PUT')
             <h2 class="section-title">Ganti password</h2>
             <x-form.field label="Password saat ini" name="current_password"><input id="pw_current" name="current_password" type="password" class="input" required></x-form.field>

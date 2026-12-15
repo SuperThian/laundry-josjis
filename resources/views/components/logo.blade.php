@@ -1,5 +1,5 @@
 @props(['dark' => false])
-<span {{ $attributes->class(['inline-flex items-center gap-2 font-extrabold tracking-tight']) }}>
+<span {{ $attributes->class(['inline-flex items-center gap-2 whitespace-nowrap font-extrabold tracking-tight']) }}>
     <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
         <rect width="32" height="32" rx="9" fill="#1746D1"/>
         <path d="M16 6c3.6 4.2 6.4 7.4 6.4 11a6.4 6.4 0 1 1-12.8 0C9.6 13.4 12.4 10.2 16 6Z" fill="#CBF45B"/>

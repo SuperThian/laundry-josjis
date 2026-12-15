@@ -10,7 +10,7 @@ export {
     CalendarCheck,
     ChartColumn,
     Check,
-    ChevronDown,
+    ChevronDown, LogIn, UserPlus, KeyRound, Lock,
     ChevronRight,
     Circle,
     CircleAlert,
